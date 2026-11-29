@@ -17,7 +17,7 @@ Implementation complete. Generator syntax and generated-page freshness checks pa
 
 ## Launch handoff
 
-- Local path: `/Users/a1234/Projects/quinnqin-dev`.
+- Local path: the workspace directory this repository is checked out into; nothing here depends on an absolute path.
 - GitHub repository: https://github.com/quinnqin-dev/quinnqin-dev .
 - Public profile destination: https://github.com/quinnqin-dev .
 - Experience: browse a short creator profile, inspect featured work, then open Games, Tools or Experiments for the complete category.
