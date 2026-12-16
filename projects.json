@@ -2,6 +2,25 @@
   "schema_version": 1,
   "projects": [
     {
+      "id": "glitch-breaker",
+      "name": "Glitch Breaker",
+      "category": "game",
+      "summary": "Dodge neon swarms and build a fleet of auto-firing cores in this endless survival roguelike.",
+      "details": "Play in a desktop browser. Defeat each boss to choose a reward and push into the next layer.",
+      "status": "released",
+      "version": "v1.0.0",
+      "featured": true,
+      "primary_destination": "itch",
+      "action_label": "Find Glitch Breaker on itch.io",
+      "itch_url": "https://quinnqin.itch.io/",
+      "render_url": null,
+      "video_url": null,
+      "video_note": null,
+      "source_url": null,
+      "feedback_url": null,
+      "app_url": null
+    },
+    {
       "id": "sheet-merger",
       "name": "Sheet Merger",
       "category": "tool",

@@ -37,11 +37,25 @@ for (const p of data.projects) {
   if (p.video_url && (typeof p.video_note !== 'string' || !p.video_note.trim() || /[\r\n]/.test(p.video_note))) throw new Error(`Add a demo scope note: ${p.id}`);
 }
 
+const previews = new Map([
+  ['glitch-breaker', ['assets/glitch-breaker.png', 'Glitch Breaker — a chain of glowing cores facing a boss']],
+  ['sheet-merger', ['https://raw.githubusercontent.com/quinnqin-dev/sheet-merger/main/docs/verification/compare/automatic-1440.png', 'Sheet Merger comparing two spreadsheets']],
+]);
+
 function card(p, full = false) {
   const actions = [link(p.action_label, p[`${p.primary_destination}_url`])];
-  if (p.video_url) actions.push(link('Watch demo', p.video_url));
+  if (full && p.video_url) actions.push(link('Watch demo', p.video_url));
   if (p.source_url) actions.push(link('Source & guide', p.source_url));
   if (p.feedback_url) actions.push(link('Feedback', p.feedback_url));
+  if (!full) {
+    const preview = previews.get(p.id);
+    const lines = [`## ${{game: '🎮', tool: '🛠', experiment: '🧪'}[p.category]} ${text(p.name)}`, text(p.summary), actions.join(' · ')];
+    if (preview) {
+      const [src, alt] = preview;
+      lines.push(`[<img src="${src}" alt="${alt}" width="480">](${p[`${p.primary_destination}_url`]})`);
+    }
+    return lines.join('\n\n');
+  }
   const lines = [
     `### ${text(p.name)}`,
     '', text(p.summary),
@@ -49,46 +63,24 @@ function card(p, full = false) {
     '', `**${text(p.version)} · ${statuses.get(p.status)}**`,
     '', actions.join(' · '),
   ];
-  if (full) lines.push('', `**itch.io:** ${p.itch_url ? link('Project page', p.itch_url) : '—'} · **App:** ${(p.app_url || p.render_url) ? link('Open app', p.app_url || p.render_url) : '—'}`);
+  if (p.primary_destination !== 'itch') lines.push('', `**itch.io:** ${p.itch_url ? link('Project page', p.itch_url) : '—'} · **App:** ${(p.app_url || p.render_url) ? link('Open app', p.app_url || p.render_url) : '—'}`);
   if (p.video_url) lines.push('', `*${text(p.video_note)}*`);
   return lines.join('\n');
 }
 
 const featured = data.projects.filter((p) => p.featured && p.status !== 'archived');
 const outputs = new Map();
-outputs.set('README.md', `# Hi, I'm Quinn
+outputs.set('README.md', `# Hi, I'm Quinn 🦖
 
-**Useful tools. Playful experiments.**
+I build indie games and browser tools. Some start with a small annoyance; others start with a “what if?”
 
-I build useful tools and playful experiments. Some start with a small annoyance; others start with a "what if?" I like turning both into something you can try.
+[Play on itch.io](https://quinnqin.itch.io/) · [Dev notes on X](https://x.com/QuinnStudioDev) · [Demos on YouTube](https://www.youtube.com/@QuinnStudioDev)
 
-Explore my games, tools, and experiments below. Each project links to a working experience or download, with source and demonstrations where available.
-
-## Browse the collection
-
-| [Games](catalog/games.md) | [Tools](catalog/tools.md) | [Experiments](catalog/experiments.md) |
-| --- | --- | --- |
-| Small worlds and puzzles to play. | Software that makes a task easier. | Interactive ideas and curious possibilities. |
-
-## Featured projects
-
-${featured.length ? featured.map((p) => card(p)).join('\n\n---\n\n') : 'Explore the category pages for the latest projects.'}
-
-## How I want to build
-
-- **Follow a problem or a spark of curiosity.** A repetitive task and a strange little idea can both be worth exploring.
-- **Make the idea easy to try.** Clear instructions and a working demo matter.
-- **Keep refining.** The awkward steps and rough edges deserve attention too.
-
-The projects may change. I care about clear ideas, thoughtful details, and software people enjoy using.
-
-## Follow along
-
-On [X — @QuinnStudioDev](https://x.com/QuinnStudioDev) and [YouTube — Quinn Build](https://www.youtube.com/channel/UCpv7sReq4G47cBU7Br1OIFw), I share what I ship, what breaks, and what I learn.
-
-Tried something I made? Tell me what helped, what felt awkward, or what you'd love to see next.
+${featured.map((p) => card(p)).join('\n\n')}
 
 ---
+
+**Browse the collection** · [Games](catalog/games.md) · [Tools](catalog/tools.md) · [Experiments](catalog/experiments.md)
 
 Built to be useful. Open to the unexpected.
 `);
