@@ -4,6 +4,12 @@ I build indie games and browser tools. Some start with a small annoyance; others
 
 [Play on itch.io](https://quinnqin.itch.io/) · [Dev notes on X](https://x.com/QuinnStudioDev) · [Demos on YouTube](https://www.youtube.com/@QuinnStudioDev)
 
+## 📱 Hoverlet
+
+An open-source Android assistant for translating text, drafting replies, and rewriting text without switching apps.
+
+[Website](https://quinnqin-dev.github.io/hoverlet/) · [Source](https://github.com/quinnqin-dev/hoverlet) · [Download APK](https://github.com/quinnqin-dev/hoverlet/releases/latest)
+
 ## 🎮 Glitch Breaker
 
 Dodge neon swarms and build a fleet of auto-firing cores in this endless survival roguelike.
