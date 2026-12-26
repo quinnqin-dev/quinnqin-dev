@@ -10,6 +10,10 @@ An open-source Android assistant for translating text, drafting replies, and rew
 
 [Website](https://quinnqin-dev.github.io/hoverlet/) · [Source](https://github.com/quinnqin-dev/hoverlet) · [Download APK](https://github.com/quinnqin-dev/hoverlet/releases/latest)
 
+[<img src="assets/hoverlet-banner.jpg" alt="Hoverlet banner with an illustration of the Android translation overlay" width="640">](https://quinnqin-dev.github.io/hoverlet/)
+
+*Translation feature illustration.*
+
 ## 🎮 Glitch Breaker
 
 Dodge neon swarms and build a fleet of auto-firing cores in this endless survival roguelike.
